@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
+  --font-script: var(--font-handwriting), "Brush Script MT", cursive;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0b0d12;
+  color: #f1f5f9;
+}
+
+.font-festive {
+  font-family: var(--font-display);
+}
+
+.font-handwriting {
+  font-family: var(--font-script);
+}
+
+/* Fondo metálico oscuro estilo armadura Iron Man con sutil rejilla HUD */
+.iron-armor-bg {
+  background-color: #0a0c12;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(185, 28, 28, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 82% 8%, rgba(245, 158, 11, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 50% 75%, rgba(34, 211, 238, 0.08) 0%, transparent 50%),
+    linear-gradient(rgba(245, 158, 11, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Panel tipo placa de armadura Stark */
+.armor-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 28, 38, 0.94) 0%, rgba(14, 17, 25, 0.96) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  box-shadow:
+    0 20px 45px -18px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(251, 191, 36, 0.22);
+}
+
+/* Borde tipo postal/sello metálico de Iron Man */
+.postcard-border {
+  position: relative;
+  padding: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #991b1b 0px,
+    #991b1b 12px,
+    #111827 12px,
+    #111827 18px,
+    #eab308 18px,
+    #eab308 28px,
+    #111827 28px,
+    #111827 34px,
+    #0891b2 34px,
+    #0891b2 40px,
+    #111827 40px,
+    #111827 46px
+  );
+  border: 2px dashed rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.14);
+}
+
+.stamp-perforated {
+  background: linear-gradient(145deg, #1f1416 0%, #2d0d10 100%);
+  border: 2px dotted #fbbf24;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+}
+
+@keyframes arc-pulse {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.55), inset 0 0 10px rgba(103, 232, 249, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.9), inset 0 0 16px rgba(207, 250, 254, 0.9);
+    transform: scale(1.04);
+  }
+}
+
+.arc-reactor-glow {
+  animation: arc-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 110vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-container {
+    display: none;
+  }
+  .arc-reactor-glow {
+    animation: none;
+  }
+}
