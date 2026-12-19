@@ -2,7 +2,7 @@
 
 Aplicación web navideña temática (**Santa Iron Man**) construida con Next.js (App Router), TypeScript, Tailwind CSS y Vertex AI (`gemini-3.8-flash`), desplegada en Google Cloud Run.
 
-- **URL en producción:** https://correspondencia-santa-l3pgrqwz5a-uc.a.run.app
+- **URL en producción:** https://correspondencia-santa-316946667061.us-central1.run.app
 - **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
 
 ## System Prompt
